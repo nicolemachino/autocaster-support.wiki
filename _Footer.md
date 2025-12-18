@@ -1,40 +1,40 @@
 ---
 
-### ℹ️ About this project
+### ℹ️ À propos du projet
 
-This wiki documents the usage, configuration, and known limitations of **Autocaster**.
+Ce wiki documente l’utilisation, la configuration et les limitations connues de **Autocaster**.
 
-- 🧩 Core application source code is **private**
-- 🐞 Issues, feature requests, and discussions are handled via this **public repository**
-- 📦 Releases and binaries are distributed separately
-
----
-
-### 🐛 Bug reports & feature requests
-
-If you encounter a bug or have an idea for improvement:
-
-1. Check existing issues
-2. Open a new issue with:
-   - Autocaster version
-   - Operating system
-   - Clear reproduction steps (if applicable)
-
-👉 Please avoid sharing confidential or production-sensitive data.
+- 🧩 Le code source de l’application est **privé**
+- 🐞 Les bugs, demandes d’évolution et discussions passent par ce **dépôt public**
+- 📦 Les versions et binaires sont distribués séparément
 
 ---
 
-### 🔗 Useful links
+### 🐛 Signaler un bug ou une demande d’évolution
 
-- 🌐 Website: https://www.mrev.fr
-- 📖 Documentation: This Wiki  
-- 💬 Support: GitHub Issues
+Si vous rencontrez un problème ou souhaitez proposer une amélioration :
+
+1. Vérifiez les issues existantes
+2. Ouvrez une nouvelle issue en précisant :
+   - la version d’Autocaster
+   - le système d’exploitation
+   - les étapes pour reproduire le problème (si applicable)
+
+👉 Merci de ne pas partager de données sensibles ou issues d’environnements de production.
 
 ---
 
-### © Legal
+### 🔗 Liens utiles
+
+- 🌐 Site web : https://www.mrev.fr
+- 📖 Documentation : ce Wiki  
+- 💬 Support : GitHub Issues
+
+---
+
+### © Mentions légales
 
 Autocaster © 2025 — Nicolas ROLLAND EI  
-All rights reserved.
+Tous droits réservés.
 
-This repository does **not** contain the application source code.
+Ce dépôt ne contient **pas** le code source de l’application.
