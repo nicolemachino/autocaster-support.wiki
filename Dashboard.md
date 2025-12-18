@@ -1,0 +1,9 @@
+- **Mode Autocam** : badge ON/OFF/PAUSE/FREEZE/SPECIAL ; boutons START/STOP et PAUSE/RESUME.
+- **Current / Next shot** : libellé `CAMx : MICx(+MICy) - PRESET [state/raison] (score)`.
+- **Candidates** : badges `CAMx[:MICx…]` + score ; surlignage du candidat courant/sélectionné.
+- **Timers** : Focus / Unfocus / Jitter restants (ms).
+- **Presence Tokens** : chips par mic (present/speaking, listening, absent, muted), highlight si mic du shot.
+- **Cameras** : badges CAMx, couleur PGM/PRV, bordure “target”, état “moving” pour PTZ.
+- **Statuts** : API / TriCaster / Autocam / DIGAS (codes couleur, clic pour message d’erreur).
+- **DIGAS** : lignes tag (customText/tag) + item NOW/PAST/NEXT ; bloc debug vignette (buffer, fichier, filtre, erreur).
+- **Flux SSE** : alerte si coupure du stream status.
