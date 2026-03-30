@@ -201,7 +201,7 @@ When asking for update-related support, it is useful to provide:
 
 For follow-up, continue with:
 
-- [Dashboard and Diagnostics](../../wiki/Dashboard-and-Diagnostics)
-- [Troubleshooting](../../wiki/Troubleshooting)
-- [Trigger In API](../../wiki/Trigger-In-API)
-- [DIGAS Integration](../../wiki/DIGAS-Integration)
+- [Dashboard and Diagnostics](../wiki/Dashboard-and-Diagnostics)
+- [Troubleshooting](../wiki/Troubleshooting)
+- [Trigger In API](../wiki/Trigger-In-API)
+- [DIGAS Integration](../wiki/DIGAS-Integration)
