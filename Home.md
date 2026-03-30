@@ -32,8 +32,8 @@ Autocaster helps automate live directing workflows by combining:
 
 ### Product Basics
 
-- [Getting Started](../../wiki/Getting_Started)
-- [Concepts](../../wiki/Concepts)
+- [Getting Started](../autocaster-support/wiki/Getting_Started)
+- [Concepts](../autocaster-support/wiki/Concepts)
 
 ### Operations
 
@@ -47,7 +47,7 @@ Autocaster helps automate live directing workflows by combining:
 
 ### Deployment And Support
 
-- [Deployment and Updates](../../wiki/Deployment-and-Updates)
+- [Deployment and Updates](../autocaster-support/wiki/Deployment-and-Updates)
 - [Troubleshooting](../../wiki/Troubleshooting)
 - [FAQ](../../wiki/FAQ)
 - [Changelog](../../wiki/Changelog)
