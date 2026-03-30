@@ -49,8 +49,8 @@ Autocaster helps automate live directing workflows by combining:
 
 - [Deployment and Updates](../wiki/Deployment-and-Updates)
 - [Troubleshooting](../wiki/Troubleshooting)
-- [FAQ](../../FAQ)
-- [Changelog](../../Changelog)
+- [FAQ](../wiki/FAQ)
+- [Changelog](../wiki/Changelog)
 
 ## High-Level Feature Summary
 
