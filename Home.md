@@ -33,24 +33,24 @@ Autocaster helps automate live directing workflows by combining:
 ### Product Basics
 
 - [Getting Started](../wiki/Getting_Started)
-- [Concepts](../autocaster-support/wiki/Concepts)
+- [Concepts](../wiki/Concepts)
 
 ### Operations
 
-- [Web Interface](../../wiki/Web-Interface)
-- [Dashboard and Diagnostics](../../wiki/Dashboard-and-Diagnostics)
+- [Web Interface](../wiki/Web-Interface)
+- [Dashboard and Diagnostics](../wiki/Dashboard-and-Diagnostics)
 
 ### Integrations
 
-- [Trigger In API](../../wiki/Trigger-In-API)
-- [DIGAS Integration](../../wiki/DIGAS-Integration)
+- [Trigger In API](../wiki/Trigger-In-API)
+- [DIGAS Integration](../wiki/DIGAS-Integration)
 
 ### Deployment And Support
 
-- [Deployment and Updates](../autocaster-support/wiki/Deployment-and-Updates)
-- [Troubleshooting](../../wiki/Troubleshooting)
-- [FAQ](../../wiki/FAQ)
-- [Changelog](../../wiki/Changelog)
+- [Deployment and Updates](../wiki/Deployment-and-Updates)
+- [Troubleshooting](../wiki/Troubleshooting)
+- [FAQ](../../FAQ)
+- [Changelog](../../Changelog)
 
 ## High-Level Feature Summary
 
