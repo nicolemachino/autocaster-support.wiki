@@ -32,7 +32,7 @@ Autocaster helps automate live directing workflows by combining:
 
 ### Product Basics
 
-- [Getting Started](../autocaster-support/wiki/Getting_Started)
+- [Getting Started](../wiki/Getting_Started)
 - [Concepts](../autocaster-support/wiki/Concepts)
 
 ### Operations
