@@ -1,0 +1,133 @@
+# Changelog
+
+This page tracks public-facing support and operational changes for **Autocaster**.
+
+It is intended to summarize notable functional changes that matter to operators, administrators, and support users.
+
+It is not a complete internal commit history.
+
+## Recent Updates
+
+### Runtime diagnostics and support visibility
+
+Recent versions include improved support-oriented diagnostics, including:
+
+- better visibility of recent runtime issues
+- dashboard-oriented recent error tracking
+- easier access to recent support-relevant failures
+
+### Friendlier TriCaster error reporting
+
+TriCaster HTTP-related failures are now easier to interpret operationally.
+
+Examples of errors that may now be surfaced more clearly include:
+
+- connection refused
+- timeout
+- address not found
+- authentication issues
+- permission issues
+- server-side errors
+
+### DIGAS source A/B support
+
+Autocaster now supports:
+
+- two configurable DIGAS XML sources
+- show-level selection of XML source `A` or `B`
+
+This makes it easier to support multiple editorial or operational XML workflows.
+
+### Live DIGAS enable / disable
+
+DIGAS can now be enabled or disabled live through:
+
+- the Dashboard
+- Trigger In using `DIGAS_ENABLE`
+
+This improves operational flexibility during production.
+
+### Trigger In additions
+
+The Trigger In API now includes additional support-visible capabilities such as:
+
+- `DYNAMISM`
+- `DIGAS_ENABLE`
+- `SHOW_LOAD`
+
+These additions make it easier to integrate Autocaster with external control systems and workflows.
+
+### `SHOW_LOAD` runtime protection
+
+Show loading is protected during live automatic operation.
+
+`SHOW_LOAD` is rejected while Autocam is `ON`, and is only allowed in safe runtime modes such as:
+
+- `OFF`
+- `PAUSE`
+- `FREEZE`
+- `SPECIAL`
+
+### DIGAS show loading support
+
+DIGAS workflows can now participate in show-loading behavior when properly configured and when runtime state allows it.
+
+### Expanded DIGAS slot coverage
+
+Recent versions expand DIGAS-facing workflow coverage, including support-oriented improvements around:
+
+- macro slot usage
+- dashboard info slots
+- show-load slots
+- thumbnail-related behavior
+
+### Dashboard Lite and dashboard-driven workflows
+
+The simplified `/dashboard` view remains an important operational tool and is now better aligned with current live monitoring workflows.
+
+This supports:
+
+- fullscreen confidence monitoring
+- control-room visibility
+- dashboard-to-buffer workflows
+
+### Dashboard image / buffer workflow improvements
+
+Recent versions improve the ability to use a dashboard image in TriCaster-related workflows, including:
+
+- dashboard image generation
+- throttled update behavior
+- routing to TriCaster buffer workflows
+- local/shared copy workflows depending on configuration
+
+### Conditional beauty behavior
+
+Recent versions include improved beauty-related workflow support, including conditional beauty behavior for more flexible editorial pacing.
+
+### Dynamism-driven behavior
+
+Autocaster now exposes stronger support for live **dynamism** control and related timing/editorial pacing behavior.
+
+This makes it easier to adapt the directing rhythm to different production contexts.
+
+### Version reporting improvements
+
+Recent versions improve visible version reporting in the UI/API and deployment workflow, making support and validation easier.
+
+## Notes
+
+When reporting an issue, it is helpful to mention:
+
+- the version currently displayed by your deployment
+- whether the issue appeared after an update
+- whether the issue involves DIGAS, Trigger In, dashboard buffer, or TriCaster connectivity
+
+## Related Pages
+
+For operational details, continue with:
+
+- [Getting Started](../wiki/Getting-Started)
+- [Dashboard and Diagnostics](../wiki/Dashboard-and-Diagnostics)
+- [Trigger In API](../wiki/Trigger-In-API)
+- [DIGAS Integration](../wiki/DIGAS-Integration)
+- [Troubleshooting](../wiki/Troubleshooting)
