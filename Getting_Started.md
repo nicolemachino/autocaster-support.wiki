@@ -166,7 +166,7 @@ If something is not working as expected, continue with:
 
 After this page, the most useful references are:
 
-- [Concepts](../../wiki/Concepts)
-- [Web Interface](../../wiki/Web-Interface)
-- [Trigger In API](../../wiki/Trigger-In-API)
-- [DIGAS Integration](../../wiki/DIGAS-Integration)
+- [Concepts](../wiki/Concepts)
+- [Web Interface](../wiki/Web-Interface)
+- [Trigger In API](../wiki/Trigger-In-API)
+- [DIGAS Integration](../wiki/DIGAS-Integration)
