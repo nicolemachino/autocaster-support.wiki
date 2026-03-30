@@ -229,7 +229,7 @@ Most support and configuration questions become easier when the following are cl
 
 If you are unsure how a feature behaves in practice, continue with:
 
-- [Web Interface](../../wiki/Web-Interface)
-- [Trigger In API](../../wiki/Trigger-In-API)
-- [DIGAS Integration](../../wiki/DIGAS-Integration)
-- [Troubleshooting](../../wiki/Troubleshooting)
+- [Web Interface](../wiki/Web-Interface)
+- [Trigger In API](../wiki/Trigger-In-API)
+- [DIGAS Integration](../wiki/DIGAS-Integration)
+- [Troubleshooting](../wiki/Troubleshooting)
