@@ -339,7 +339,7 @@ If you need help from support, try to provide:
 
 For more detail, continue with:
 
-- [Dashboard and Diagnostics](../wiki/Dashboard-and-Diagnostics)
-- [Trigger In API](../wiki/Trigger-In-API)
-- [DIGAS Integration](../wiki/DIGAS-Integration)
-- [Deployment and Updates](../wiki/Deployment-and-Updates)
+- [Dashboard and Diagnostics](../../wiki/Dashboard-and-Diagnostics)
+- [Trigger In API](../../wiki/Trigger-In-API)
+- [DIGAS Integration](../../wiki/DIGAS-Integration)
+- [Deployment and Updates](../../wiki/Deployment-and-Updates)

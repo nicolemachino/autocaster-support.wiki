@@ -51,6 +51,8 @@ The web interface is organized around a few main operational areas:
 
 The Dashboard is the main live operation view.
 
+![Autocaster main dashboard](images/dashboard-main.png)
+
 It is used to monitor and control:
 
 - active show
@@ -78,6 +80,8 @@ Autocaster also exposes a simplified fullscreen page at:
 
 - `/dashboard`
 
+![Autocaster Dashboard Lite](images/dashboard-lite.png)
+
 This view is intended for:
 
 - control rooms
@@ -98,11 +102,14 @@ Typical information shown there includes:
 
 The Show Editor is used to create, load, duplicate, modify, and delete shows.
 
+![Show and Autocam configuration](images/show-autocam.png)
+
 A show defines the editorial and technical logic of a production.
 
 Typical editable sections include:
 
 - microphones
+- plan `A` and plan `B` per microphone
 - camera assignments
 - presets or macros
 - shot types
@@ -110,6 +117,7 @@ Typical editable sections include:
 - timing values
 - groups
 - beauty shots
+- conditional beauty shots
 - special scenarios
 - dynamism-related settings
 - DIGAS XML source selection
@@ -128,6 +136,8 @@ Depending on the live state, some actions may be restricted or protected to avoi
 ## TriCaster And Global Settings
 
 The TriCaster / global settings area is used to configure system-wide behavior.
+
+![TriCaster and Trigger In settings](images/tricaster-api.png)
 
 Typical areas include:
 
@@ -197,6 +207,8 @@ Because access control is operationally sensitive, user administration is genera
 
 The Logs area is intended for troubleshooting and support.
 
+![Logs and diagnostics](images/logs-diagnostics.png)
+
 Typical functions include:
 
 - viewing log information
@@ -217,6 +229,8 @@ Logs are especially useful for diagnosing:
 ## Service And Admin Operations
 
 Autocaster also includes administrative operations related to the running service.
+
+![Service administration](images/service-admin.png)
 
 Depending on deployment and permissions, these can include:
 
@@ -267,7 +281,7 @@ When working in the UI, keep in mind:
 
 To go deeper, continue with:
 
-- [Trigger In API](../wiki/Trigger-In-API)
-- [DIGAS Integration](../wiki/DIGAS-Integration)
-- [Dashboard and Diagnostics](../wiki/Dashboard-and-Diagnostics)
-- [Troubleshooting](../wiki/Troubleshooting)
+- [Trigger In API](../../wiki/Trigger-In-API)
+- [DIGAS Integration](../../wiki/DIGAS-Integration)
+- [Dashboard and Diagnostics](../../wiki/Dashboard-and-Diagnostics)
+- [Troubleshooting](../../wiki/Troubleshooting)

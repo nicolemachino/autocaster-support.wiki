@@ -64,12 +64,14 @@ Depending on your setup, you can:
 A show typically contains:
 
 - microphone assignments
+- microphone plan slots `A` and `B`
 - camera assignments
 - presets or macros
 - shot types
 - timing and weighting rules
 - group shots
 - beauty shots
+- conditional beauty shots
 - special scenarios
 
 ## Configure The Main Show Elements
@@ -80,9 +82,10 @@ At minimum, review the following:
 
 For each microphone, verify:
 
-- target camera
-- close-up preset or macro
-- shot type
+- plan `A` and plan `B` if both are used
+- target camera for each active plan
+- close-up preset or move/take macro
+- shot type, including `PTZ`, `PTZ long`, `FIXE`, `MACRO_FIXE`, or `SEMI-FIXE`
 - editorial weight
 - timing behavior
 
@@ -93,6 +96,8 @@ Verify that all required cameras and related presets/macros are available from T
 ### Beauty Shots
 
 Configure at least one valid beauty shot if your workflow relies on fallback or breathing shots.
+
+Current shows can use up to 4 beauty slots and up to 4 conditional beauty slots. Conditional beauty is useful when a specific combination of active microphones should produce a dedicated breathing or wide shot.
 
 ### Special Scenarios
 
@@ -121,9 +126,10 @@ Before using Autocaster in production, validate these behaviors:
 
 - microphone activity is detected correctly
 - the expected shots are selected
-- PTZ / fixed / semi-fixed timings behave as expected
+- PTZ / PTZ long / fixed / macro-fixed / semi-fixed timings behave as expected
 - group shots behave correctly
 - beauty behavior is acceptable
+- conditional beauty behavior is acceptable if configured
 - special scenarios react correctly if configured
 - Trigger In commands work if used
 - DIGAS actions work if used
@@ -166,7 +172,7 @@ If something is not working as expected, continue with:
 
 After this page, the most useful references are:
 
-- [Concepts](../wiki/Concepts)
-- [Web Interface](../wiki/Web-Interface)
-- [Trigger In API](../wiki/Trigger-In-API)
-- [DIGAS Integration](../wiki/DIGAS-Integration)
+- [Concepts](../../wiki/Concepts)
+- [Web Interface](../../wiki/Web-Interface)
+- [Trigger In API](../../wiki/Trigger-In-API)
+- [DIGAS Integration](../../wiki/DIGAS-Integration)

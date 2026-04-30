@@ -32,7 +32,9 @@ Autocaster supports:
 Autocaster supports:
 
 - `PTZ`
+- `PTZ long`
 - `FIXE`
+- `MACRO_FIXE`
 - `SEMI-FIXE`
 
 These shot types affect timing and switching behavior.
@@ -52,7 +54,7 @@ depending on show configuration and camera logic.
 
 Yes.
 
-Autocaster supports beauty-style fallback or breathing shots, including conditional beauty behavior in current versions.
+Autocaster supports beauty-style fallback or breathing shots, including up to 4 beauty slots and up to 4 conditional beauty slots in current versions.
 
 ## What Are Special Scenarios?
 

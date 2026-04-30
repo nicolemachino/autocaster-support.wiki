@@ -206,7 +206,9 @@ Examples include:
 
 - `EVT_ON_MIC_SPEAKING`
 - `EVT_ALL_MIC_ABSENT`
+- `EVT_ALL_MIC_ABSENT_TIMER`
 - `EVT_ALL_MIC_LISTENING`
+- `EVT_ALL_MIC_LISTENING_TIMER`
 - `EVT_ON_START`
 - `EVT_ON_PAUSE`
 - `EVT_ON_RESUME`
@@ -214,6 +216,7 @@ Examples include:
 - `EVT_ON_FREEZE_TIMEOUT`
 - `EVT_ON_EVENT_TIMEOUT`
 - `EVT_NEVER_END`
+- `ONE_SHOT` for special scenario OUT behavior
 
 These are important mainly because special scenarios and DIGAS mappings may rely on them.
 
@@ -271,26 +274,22 @@ GET /trigger/digas-enable?value=false
 GET /trigger/show-load?value=evening_news_0003
 ```
 
-## Attendance Token Endpoint
+## Presence Token Visibility
 
-Autocaster can also expose an attendance-token style endpoint:
+The main status API exposes microphone presence tokens as part of the runtime status:
 
 ```text
-GET /trigger/get_attendance_token
+GET /api/status
 ```
 
-Example response:
+Typical presence token values include:
 
-```json
-{
-  "MIC1": "present",
-  "MIC2": "listening",
-  "MIC3": "absent",
-  "MIC4": "present"
-}
-```
+- `speaking`
+- `listening`
+- `muted`
+- `absent`
 
-This is useful for integrations that need a simple live representation of microphone presence state.
+Some deployments may also expose a Trigger In route such as `/trigger/get_attendance_token` if it has been configured explicitly. Treat that as deployment-specific rather than guaranteed by default.
 
 ## Operational Recommendations
 
@@ -316,6 +315,6 @@ If Trigger In does not behave as expected, verify:
 
 If needed, continue with:
 
-- [Troubleshooting](../wiki/Troubleshooting)
-- [DIGAS Integration](../wiki/DIGAS-Integration)
-- [Dashboard and Diagnostics](../wiki/Dashboard-and-Diagnostics)
+- [Troubleshooting](../../wiki/Troubleshooting)
+- [DIGAS Integration](../../wiki/DIGAS-Integration)
+- [Dashboard and Diagnostics](../../wiki/Dashboard-and-Diagnostics)

@@ -10,11 +10,12 @@ Autocaster can manage up to **8 microphones**.
 
 Each microphone can be associated with:
 
-- a camera
-- a close-up preset or macro
-- a shot type
+- one or two plan slots, `A` and `B`
+- a camera per plan
+- a close-up preset or move/take macro per plan
+- a shot type per plan
 - an editorial weight
-- timing rules such as focus, unfocus, jitter, and presence/listening behavior
+- timing rules such as focus, jitter, and presence/listening behavior
 
 In practice, microphones are central to Autocaster’s decision-making.  
 Shot selection is strongly influenced by microphone activity and timing state.
@@ -40,27 +41,62 @@ Autocaster can also validate whether expected macros are available from TriCaste
 
 ## Shot Types
 
-Autocaster supports three main shot types:
+Autocaster supports the following shot types:
 
 - `PTZ`
+- `PTZ long`
 - `FIXE`
+- `MACRO_FIXE`
 - `SEMI-FIXE`
 
 ### `PTZ`
 
 Used when the camera needs time to move before the shot is safely taken.
 
+The switch delay comes from the configured `planTimings.PTZ` value.
+
+### `PTZ long`
+
+Used like `PTZ`, but with a separate longer timing bucket.
+
+This is useful when a specific class of moves needs more time before the on-air macro is sent.
+
+The switch delay comes from the configured `planTimings["PTZ long"]` value.
+
 ### `FIXE`
 
 Used when the camera is already stable and can be taken immediately or with minimal delay.
+
+The switch delay comes from the configured `planTimings.FIXE` value.
+
+### `MACRO_FIXE`
+
+Used for macro-driven fixed behavior.
+
+Operationally, it is treated as fixed-like timing, so it uses the `FIXE` delay and participates in the same fixed-camera conflict checks as `FIXE`.
 
 ### `SEMI-FIXE`
 
 Used for workflows where the shot can behave like PTZ on first use, then more like a fixed shot on subsequent reuse under the right conditions.
 
-These shot types influence timing and on-air behavior.
+The first recall on a camera uses PTZ-like timing. Reusing the same camera after it has been primed can use fixed-like timing. A later PTZ move on that camera can reset this priming, so the next semi-fixed recall again needs PTZ-like timing.
 
-## Focus, Unfocus, And Jitter
+These shot types influence timing, on-air safety, and whether Autocaster is allowed to move or take a camera immediately.
+
+## Mic Plan Slots
+
+Each microphone can expose plan slot `A` and plan slot `B`.
+
+This allows one microphone to have more than one configured shot strategy, for example:
+
+- a primary close-up
+- an alternate close-up
+- different weights, focus, or jitter values
+- different presets or macros
+
+Older shows may still contain legacy single-plan microphone fields. Current behavior migrates those fields into the plan-slot model where appropriate.
+
+## Focus, Presence Timing, And Jitter
 
 Autocaster does not simply switch shots on every microphone change.  
 It uses timing rules to keep output usable and editorially stable.
@@ -69,9 +105,13 @@ It uses timing rules to keep output usable and editorially stable.
 
 Focus time helps protect the current shot for a minimum duration.
 
-### Unfocus
+### Listen Timeout
 
-Unfocus behavior helps control how and when the system becomes ready to leave the current shot.
+Listen timeout controls when a microphone that was speaking moves into listening-style behavior after it stops being heard.
+
+### Presence Timeout
+
+Presence timeout controls when a microphone becomes absent after longer silence.
 
 ### Jitter
 
@@ -117,7 +157,7 @@ Group shots can be editorially useful when:
 - a shared camera view exists
 - a combined shot is preferable to repeated close-up switching
 
-## Beauty Shots
+## Beauty And Conditional Beauty Shots
 
 Beauty shots are fallback or breathing shots used when they make editorial sense.
 
@@ -127,7 +167,18 @@ They are typically used:
 - during silence or lower activity phases
 - as a visual reset or pacing tool
 
-Autocaster can also use **conditional beauty** behavior depending on show configuration and live conditions.
+Autocaster currently supports up to **4 beauty slots**:
+
+- `A`
+- `B`
+- `C`
+- `D`
+
+Autocaster can also use up to **4 conditional beauty slots**.
+
+Conditional beauty shots are tied to configured microphone combinations. They can be inserted when their exact active-microphone condition remains stable long enough, using their own insert timing settings when configured.
+
+Beauty and conditional beauty hold duration is controlled by the shared beauty hold timing settings.
 
 ## Special Scenarios
 
@@ -140,6 +191,7 @@ A special scenario usually has:
 - an entry trigger
 - an exit trigger
 - a target shot or preset behavior
+- a shot type
 
 This is useful for controlled transitions, custom production moments, or external workflow integration.
 
@@ -167,6 +219,19 @@ Dynamism affects the editorial rhythm of the automatic selection logic.
 Depending on configuration, it can influence timing, pacing, and beauty-related behavior.
 
 This makes it possible to adapt the directing style to the type of program or live situation.
+
+## Timing Families
+
+Several timing families affect shot selection:
+
+- `focusMs`: protects a selected shot for a minimum duration
+- `jitterMs`: adds controlled variation to avoid mechanical switching
+- `listenTimeoutMs`: moves a microphone from speaking/present behavior toward listening behavior
+- `presenceTimeoutMs`: moves a microphone toward absent behavior after longer silence
+- `beautyInsert*`: controls when beauty shots may be inserted
+- `conditionalBeautyInsert*`: controls when conditional beauty shots may be inserted
+- `beautyHold*`: controls target beauty and conditional beauty hold duration
+- `planTimings.PTZ`, `planTimings["PTZ long"]`, and `planTimings.FIXE`: control switch delay by shot type
 
 ## DIGAS Integration
 
@@ -229,7 +294,7 @@ Most support and configuration questions become easier when the following are cl
 
 If you are unsure how a feature behaves in practice, continue with:
 
-- [Web Interface](../wiki/Web-Interface)
-- [Trigger In API](../wiki/Trigger-In-API)
-- [DIGAS Integration](../wiki/DIGAS-Integration)
-- [Troubleshooting](../wiki/Troubleshooting)
+- [Web Interface](../../wiki/Web-Interface)
+- [Trigger In API](../../wiki/Trigger-In-API)
+- [DIGAS Integration](../../wiki/DIGAS-Integration)
+- [Troubleshooting](../../wiki/Troubleshooting)

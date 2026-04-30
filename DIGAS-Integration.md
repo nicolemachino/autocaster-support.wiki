@@ -53,13 +53,24 @@ Autocaster supports several DIGAS-driven slot families.
 
 These include:
 
-- action slots
-- event slots
-- macro slots
-- DataLink slots
-- dashboard info slots
-- show-load slots
-- thumbnail handling
+- 2 action slots
+- 8 event slots
+- 16 macro slots
+- 4 timed macro slots
+- 8 DataLink slots
+- 8 dashboard info slots
+- 4 show-load slots
+- 1 thumbnail configuration block
+
+Each slot can target an XML item position or relation such as:
+
+- `past`
+- `present`
+- `future`
+- `past_but_not_present`
+- `future_but_not_present`
+- `present_but_not_past`
+- `present_but_not_future`
 
 ## Action Slots
 
@@ -88,6 +99,12 @@ These events are useful when the XML source should drive:
 Macro slots allow DIGAS-detected content to trigger TriCaster macros.
 
 This is useful for workflows where XML content should cause a TriCaster-side action without directly changing the Autocam mode.
+
+## Timed Macro Slots
+
+Timed macro slots allow DIGAS content to trigger a macro-in and macro-out style workflow with configurable timers.
+
+This is useful when XML content should open or close a TriCaster-side state after a controlled delay.
 
 ## DataLink Slots
 
@@ -222,6 +239,6 @@ To keep DIGAS integration reliable:
 
 To continue, see:
 
-- [Trigger In API](../wiki/Trigger-In-API)
-- [Dashboard and Diagnostics](../wiki/Dashboard-and-Diagnostics)
-- [Troubleshooting](../wiki/Troubleshooting)
+- [Trigger In API](../../wiki/Trigger-In-API)
+- [Dashboard and Diagnostics](../../wiki/Dashboard-and-Diagnostics)
+- [Troubleshooting](../../wiki/Troubleshooting)

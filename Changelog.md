@@ -8,6 +8,15 @@ It is not a complete internal commit history.
 
 ## Recent Updates
 
+### 2026-04-30 support wiki refresh
+
+The public support wiki has been refreshed to reflect the current operational surface:
+
+- updated web interface documentation
+- updated Trigger In, DIGAS, dashboard, diagnostics, deployment, FAQ, and troubleshooting pages
+- added screenshots for the main Dashboard, Dashboard Lite, Show / AutoCam, TriCaster / API, Logs, and Service views
+- expanded concept coverage for all current shot types, mic plan slots, beauty slots, conditional beauty, DIGAS slot counts, and presence-token behavior
+
 ### Runtime diagnostics and support visibility
 
 Recent versions include improved support-oriented diagnostics, including:
@@ -126,8 +135,8 @@ When reporting an issue, it is helpful to mention:
 
 For operational details, continue with:
 
-- [Getting Started](../wiki/Getting-Started)
-- [Dashboard and Diagnostics](../wiki/Dashboard-and-Diagnostics)
-- [Trigger In API](../wiki/Trigger-In-API)
-- [DIGAS Integration](../wiki/DIGAS-Integration)
-- [Troubleshooting](../wiki/Troubleshooting)
+- [Getting Started](../../wiki/Getting-Started)
+- [Dashboard and Diagnostics](../../wiki/Dashboard-and-Diagnostics)
+- [Trigger In API](../../wiki/Trigger-In-API)
+- [DIGAS Integration](../../wiki/DIGAS-Integration)
+- [Troubleshooting](../../wiki/Troubleshooting)

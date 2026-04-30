@@ -8,6 +8,8 @@ These features are intended to help operators and support users understand the c
 
 The main Dashboard is the central live monitoring view of Autocaster.
 
+![Autocaster main dashboard](images/dashboard-main.png)
+
 It is designed to provide immediate visibility into:
 
 - current system health
@@ -75,6 +77,8 @@ Autocaster also provides a simplified fullscreen page at:
 
 - `/dashboard`
 
+![Autocaster Dashboard Lite](images/dashboard-lite.png)
+
 This page is intended for:
 
 - control rooms
@@ -127,6 +131,8 @@ This is useful for first-level support and faster diagnosis.
 ## Logs
 
 Autocaster maintains runtime logs to support troubleshooting.
+
+![Logs and diagnostics](images/logs-diagnostics.png)
 
 Operationally, logs can help investigate:
 
@@ -229,7 +235,7 @@ When diagnosing a live issue, a good order is:
 
 For more detail, continue with:
 
-- [Web Interface](../wiki/Web-Interface)
-- [DIGAS Integration](../wiki/DIGAS-Integration)
-- [Trigger In API](../wiki/Trigger-In-API)
-- [Troubleshooting](../wiki/Troubleshooting)
+- [Web Interface](../../wiki/Web-Interface)
+- [DIGAS Integration](../../wiki/DIGAS-Integration)
+- [Trigger In API](../../wiki/Trigger-In-API)
+- [Troubleshooting](../../wiki/Troubleshooting)
