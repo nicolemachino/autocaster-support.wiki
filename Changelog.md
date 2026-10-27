@@ -8,6 +8,20 @@ It is not a complete internal commit history.
 
 ## Recent Updates
 
+### 2026-10-27 — DIGAS XML consumption and optional archives
+
+- Incoming source A/B XML files are copied locally and consumed after verification, without source renaming.
+- Added independent optional **Archive folder A / B** settings; an empty folder disables only SAV copies.
+- Archives are written directly under their final filename and read back for fingerprint verification.
+- Archive names use the source basename and modification time in Europe/Zurich, including milliseconds.
+- Added persistent local receipts, bounded queues and recovery without automatic replay of old on-air actions.
+- Added live detailed DIGAS logging and a downloadable JSON diagnostic with at most 2,000 DIGAS log lines.
+- Healthy status remains compact; historical recovery/context holds remain in diagnostics rather than being repeatedly shown as fresh errors.
+- Documented Windows service-account permissions and the need to renew the service logon after group-membership changes.
+- The update adds no XML runtime dependencies to an existing installation.
+
+See [DIGAS Integration](https://github.com/nicolemachino/autocaster-support/wiki/DIGAS-Integration) for configuration, verification and concurrency limits.
+
 ### 2026-04-30 support wiki refresh
 
 The public support wiki has been refreshed to reflect the current operational surface:
@@ -135,8 +149,8 @@ When reporting an issue, it is helpful to mention:
 
 For operational details, continue with:
 
-- [Getting Started](../../wiki/Getting-Started)
-- [Dashboard and Diagnostics](../../wiki/Dashboard-and-Diagnostics)
-- [Trigger In API](../../wiki/Trigger-In-API)
-- [DIGAS Integration](../../wiki/DIGAS-Integration)
-- [Troubleshooting](../../wiki/Troubleshooting)
+- [Getting Started](https://github.com/nicolemachino/autocaster-support/wiki/Getting-Started)
+- [Dashboard and Diagnostics](https://github.com/nicolemachino/autocaster-support/wiki/Dashboard-and-Diagnostics)
+- [Trigger In API](https://github.com/nicolemachino/autocaster-support/wiki/Trigger-In-API)
+- [DIGAS Integration](https://github.com/nicolemachino/autocaster-support/wiki/DIGAS-Integration)
+- [Troubleshooting](https://github.com/nicolemachino/autocaster-support/wiki/Troubleshooting)

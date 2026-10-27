@@ -143,6 +143,29 @@ Typical validation after service restart:
 - the expected data is still available
 - logs confirm a healthy startup
 
+## Switching To DIGAS Copy And Consume
+
+Before enabling the new DIGAS workflow:
+
+1. Disable DIGAS and save the configuration before replacing the application files.
+2. Stop the service and back up the application, persistent data and any `digas-inbox` queue.
+3. Coordinate shutdown of an older XML copy loop; keep external archive retention/purge policy in place.
+4. Apply the offline update to the existing installation, preserving configuration and data. This feature
+   requires no additional XML packages or Internet download on the target machine.
+5. Restart with DIGAS still disabled. Configure the full XML filenames and optional **Archive folder A / B**,
+   then save. Empty archive folders still allow internal capture and source deletion once DIGAS is enabled.
+6. Confirm the service-account access rights. If a new group grants access, renew the service logon before testing.
+7. Enable DIGAS at the agreed test time, using detailed logging for initial validation.
+8. Verify several deposits: local copy, optional `sav` verification, source deletion, and expected live behavior
+   after the initial baseline. Download diagnostics, then disable detailed logging after validation.
+
+The first XML initializes change detection without executing actions. Interrupted commands are not
+replayed automatically after a restart. Keep pending receipts during rollback and coordinate any return
+to an older copy script with the administrator.
+
+See [DIGAS Integration](https://github.com/nicolemachino/autocaster-support/wiki/DIGAS-Integration) and
+[Troubleshooting](https://github.com/nicolemachino/autocaster-support/wiki/Troubleshooting#digas-copy-archive-or-deletion-fails).
+
 ## Static UI / Split Deployment
 
 Some environments may serve the UI separately from the backend.
@@ -201,7 +224,7 @@ When asking for update-related support, it is useful to provide:
 
 For follow-up, continue with:
 
-- [Dashboard and Diagnostics](../../wiki/Dashboard-and-Diagnostics)
-- [Troubleshooting](../../wiki/Troubleshooting)
-- [Trigger In API](../../wiki/Trigger-In-API)
-- [DIGAS Integration](../../wiki/DIGAS-Integration)
+- [Dashboard and Diagnostics](https://github.com/nicolemachino/autocaster-support/wiki/Dashboard-and-Diagnostics)
+- [Troubleshooting](https://github.com/nicolemachino/autocaster-support/wiki/Troubleshooting)
+- [Trigger In API](https://github.com/nicolemachino/autocaster-support/wiki/Trigger-In-API)
+- [DIGAS Integration](https://github.com/nicolemachino/autocaster-support/wiki/DIGAS-Integration)

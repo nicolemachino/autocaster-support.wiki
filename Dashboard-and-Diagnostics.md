@@ -71,6 +71,30 @@ This can include:
 
 This helps determine whether external XML input is being reflected correctly during live operation.
 
+## DIGAS Copy And Archive Diagnostics
+
+Under **Tricaster & API → DIGAS**, **Detailed DIGAS logging** takes effect immediately, and
+**Download DIGAS diagnostics** exports runtime/input information, queue states, recent intake events
+and at most the latest **2,000 DIGAS log lines**. Older log lines are excluded from that JSON export;
+structured receipt metadata means the formatted JSON itself may contain more than 2,000 lines.
+This export limit does not change general log-file retention or impose a size cap on the log on disk.
+
+For an archive, inspect `archivePath` and `archiveVerified: true`: Autocaster read the final file back and
+matched its fingerprint against the local snapshot. `sourceDisposition: "removed"` confirms subsequent
+source removal, and `Processed` confirms completion of immediate processing. Timed macro callbacks
+have their own later log entries. Verification is evidence at copy time, not a permanent file-presence check.
+
+This check uses the Windows service's account, so it can confirm a configured `sav` copy even when the
+browser user's Windows session cannot browse that share. **View XML A/B** and **Validate XML A/B** show
+the source or the latest local copy; they do not browse archived files.
+
+Normal DIGAS status retains its indicator without a waiting sentence or historical review summary.
+Known restart/context holds remain available in the JSON, without being presented repeatedly as fresh
+errors. Actual acquisition/deletion failures and action failures remain visible. Share reports privately
+or redact internal paths, accounts and content before opening a public support issue.
+
+See [DIGAS Integration](https://github.com/nicolemachino/autocaster-support/wiki/DIGAS-Integration) for the optional archive fields and recovery behavior.
+
 ## Dashboard Lite
 
 Autocaster also provides a simplified fullscreen page at:
@@ -235,7 +259,7 @@ When diagnosing a live issue, a good order is:
 
 For more detail, continue with:
 
-- [Web Interface](../../wiki/Web-Interface)
-- [DIGAS Integration](../../wiki/DIGAS-Integration)
-- [Trigger In API](../../wiki/Trigger-In-API)
-- [Troubleshooting](../../wiki/Troubleshooting)
+- [Web Interface](https://github.com/nicolemachino/autocaster-support/wiki/Web-Interface)
+- [DIGAS Integration](https://github.com/nicolemachino/autocaster-support/wiki/DIGAS-Integration)
+- [Trigger In API](https://github.com/nicolemachino/autocaster-support/wiki/Trigger-In-API)
+- [Troubleshooting](https://github.com/nicolemachino/autocaster-support/wiki/Troubleshooting)

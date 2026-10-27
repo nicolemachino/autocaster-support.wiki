@@ -166,6 +166,32 @@ It is only allowed when Autocam is:
 - invalid show ID
 - Autocam mode blocking the requested action
 
+## DIGAS Copy, Archive Or Deletion Fails
+
+Export **Download DIGAS diagnostics** and inspect the latest operation timestamps and receipt, rather
+than treating old retained entries as proof of a current access failure.
+
+| Symptom | What to check |
+| --- | --- |
+| `EPERM` / `EACCES` with `open` in `sav` | Service-account access to create/write/read that archive; existing-file permissions and open handles |
+| `EPERM` with `unlink` on the incoming XML | Delete rights on the actual Digas-created XML and its directory; producer locks/sharing modes |
+| `mkdir` refused for an archive path | Confirm the configured path exists and is reachable under the service account; current versions try the final file directly before creating missing folders |
+| Source absent between deposits | Normal after consumption; diagnostic observation is `Waiting for XML` |
+| `archiveVerified: true` and `sourceDisposition: "removed"` | The archive was read back successfully and the matching source was removed for that receipt |
+| `Startup baseline (no actions)` | Normal first input after initialization; it arms change detection without firing commands |
+| Recovery or context-change hold | Old commands were not replayed; inspect the retained receipt in diagnostics |
+| Queue full | Pending/interrupted records are preserved; review them before releasing queue slots |
+
+If IT adds the service account to an access group, coordinate a service restart or new logon before
+retesting. Check the exact **Log On** account, both share and filesystem permissions, and existing XML
+ACLs. Do not assume your Explorer session or the old copy script uses the same account.
+
+A blank **Archive folder** does not disable input consumption or source deletion. An archive error keeps
+the source pending; do not bypass a failed verification by treating the copy as complete. The source
+check and deletion are not atomic, so producer publication behavior must also be validated.
+
+See [DIGAS Integration](https://github.com/nicolemachino/autocaster-support/wiki/DIGAS-Integration) for the full lifecycle and safe recovery procedure.
+
 ## DIGAS Does Not React
 
 ### Symptoms
@@ -339,7 +365,7 @@ If you need help from support, try to provide:
 
 For more detail, continue with:
 
-- [Dashboard and Diagnostics](../../wiki/Dashboard-and-Diagnostics)
-- [Trigger In API](../../wiki/Trigger-In-API)
-- [DIGAS Integration](../../wiki/DIGAS-Integration)
-- [Deployment and Updates](../../wiki/Deployment-and-Updates)
+- [Dashboard and Diagnostics](https://github.com/nicolemachino/autocaster-support/wiki/Dashboard-and-Diagnostics)
+- [Trigger In API](https://github.com/nicolemachino/autocaster-support/wiki/Trigger-In-API)
+- [DIGAS Integration](https://github.com/nicolemachino/autocaster-support/wiki/DIGAS-Integration)
+- [Deployment and Updates](https://github.com/nicolemachino/autocaster-support/wiki/Deployment-and-Updates)
